@@ -1,9 +1,28 @@
 @import "tailwindcss";
 
-@custom-variant latte (&:where([data-theme="latte"], [data-theme="latte"] *));
+@custom-variant roast (&:where([data-theme="roast"], [data-theme="roast"] *));
 
-/* ---------- Dark Roast (default) ---------- */
+/* ---------- Bon de commande (default): carbon-copy order pad ---------- */
 :root {
+  --c-bg: #f1e8c8; /* pad backing */
+  --c-surface: #fff9e2; /* the sheet */
+  --c-surface-2: #f6ecc6;
+  --c-border: #dac893; /* printed rules */
+  --c-text: #2a2016; /* printed ink */
+  --c-muted: #6f6045;
+  --c-accent: #93441a; /* roasted-coffee brown: the pad's printing */
+  --c-accent-ink: #fff9e2;
+  --c-carbon: #2b4590; /* carbon-copy blue: what the waiter writes */
+  --c-info: #2c6e52;
+  --c-warn: #8f5c06;
+  --c-error: #bd3427;
+  --c-fatal: #9c0f28;
+  --c-grain: 0.05;
+  color-scheme: light;
+}
+
+/* ---------- Dark Roast ---------- */
+[data-theme="roast"] {
   --c-bg: #16110e;
   --c-surface: #211915;
   --c-surface-2: #2c221c;
@@ -12,30 +31,13 @@
   --c-muted: #a8968a;
   --c-accent: #d9a066;
   --c-accent-ink: #1d140f;
+  --c-carbon: #9db4f0;
   --c-info: #8fb8a8;
   --c-warn: #e8b04b;
   --c-error: #e0674f;
   --c-fatal: #ff4d5e;
   --c-grain: 0.05;
   color-scheme: dark;
-}
-
-/* ---------- Latte ---------- */
-[data-theme="latte"] {
-  --c-bg: #f7f1e8;
-  --c-surface: #fffcf7;
-  --c-surface-2: #efe5d6;
-  --c-border: #e0d3c0;
-  --c-text: #2a1d15;
-  --c-muted: #7a6656;
-  --c-accent: #b7743a;
-  --c-accent-ink: #fffcf7;
-  --c-info: #3f7f69;
-  --c-warn: #a87512;
-  --c-error: #b8412b;
-  --c-fatal: #c21f33;
-  --c-grain: 0.035;
-  color-scheme: light;
 }
 
 @theme inline {
@@ -47,6 +49,7 @@
   --color-muted: var(--c-muted);
   --color-caramel: var(--c-accent);
   --color-caramel-ink: var(--c-accent-ink);
+  --color-carbon: var(--c-carbon);
   --color-lvl-info: var(--c-info);
   --color-lvl-warn: var(--c-warn);
   --color-lvl-error: var(--c-error);
@@ -54,6 +57,7 @@
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
 }
 
 html,
@@ -62,11 +66,16 @@ body {
   color: var(--c-text);
 }
 
+/* Slightly smaller base: spacing and rem sizes follow (most screens here run at 125–150 % zoom) */
+html {
+  font-size: 15px;
+}
+
 body {
   font-family: var(--font-sans);
   /* coffee-grain texture + warm glow from the counter lamp */
   background-image:
-    radial-gradient(900px 420px at 85% -10%, color-mix(in oklab, var(--c-accent) 9%, transparent), transparent 60%),
+    linear-gradient(transparent, transparent),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.35 0 0 0 0 0.2 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   background-attachment: fixed;
   background-blend-mode: normal, soft-light;
@@ -130,6 +139,37 @@ body {
   height: 6px;
   background: radial-gradient(circle at 5px -1px, var(--c-bg) 3.5px, transparent 4px) 0 0 / 12px 6px repeat-x;
   pointer-events: none;
+}
+
+/* A sheet torn from the pad: the only element with depth */
+.sheet {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--c-border) 70%, transparent),
+    0 14px 28px -22px color-mix(in oklab, var(--c-text) 55%, transparent);
+}
+
+/* Rubber stamp: status of an order */
+.stamp {
+  display: inline-block;
+  padding: 3px 10px 2px;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+}
+[data-theme="roast"] .stamp {
+  mix-blend-mode: normal;
 }
 
 /* The order rail: tickets clipped one under the other, torn along a dotted line */

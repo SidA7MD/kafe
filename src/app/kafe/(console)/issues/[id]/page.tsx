@@ -7,8 +7,9 @@ import { SourceIcon } from "@/components/kafe/SourceIcon";
 import { Histogram } from "@/components/kafe/Histogram";
 import { Breakdown, BreadcrumbTimeline, EventFacts, HintsPanel, OccurrenceList, RelatedLogs, StackTrace } from "@/components/kafe/Panels";
 import { ReportPanel } from "@/components/kafe/ReportPanel";
-import { RoastBadge, StatusPill } from "@/components/kafe/RoastBadge";
+import { RoastBadge } from "@/components/kafe/RoastBadge";
 import { StatusPanel } from "@/components/kafe/StatusPanel";
+import { Stamp } from "@/components/kafe/Stamp";
 import { Tabs } from "@/components/kafe/Tabs";
 import { ago, SOURCE_META, when } from "@/lib/kafe/format";
 import { getIssueDetail } from "@/lib/kafe/queries";
@@ -43,14 +44,14 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/ka
         <ArrowLeft size={14} /> Retour au comptoir
       </Link>
 
-      <header className="card ticket px-5 pt-4 pb-4">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+      <header className="sheet ticket relative px-5 pt-4 pb-4">
+        <Stamp status={issue.status} className="absolute top-4 right-5" />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pr-32 text-xs">
           <RoastBadge level={issue.level} />
-          <span className="inline-flex items-center gap-1 text-caramel">
+          <span className="inline-flex items-center gap-1 font-hand text-[19px] leading-none text-carbon">
             <SourceIcon source={issue.source} />
             {issue.component}
           </span>
-          <StatusPill status={issue.status} />
           {issue.regressedAt && <span className="text-[11px] text-lvl-fatal">régression</span>}
         </div>
         <h1 className="mt-2 max-w-[75ch] text-[17px] leading-snug font-medium break-words text-cream sm:text-[19px]">
@@ -58,8 +59,8 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/ka
           {message}
         </h1>
         <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-3 sm:grid-cols-3 lg:grid-cols-6">
-          <Stat label="Occurrences" value={<span className="font-display text-lg leading-none tabular-nums">{issue.eventCount}</span>} />
-          <Stat label="Visiteurs touchés" value={<span className="font-display text-lg leading-none tabular-nums">{issue.usersAffected}</span>} />
+          <Stat label="Occurrences" value={<span className="font-hand text-[26px] leading-none font-bold text-carbon tabular-nums">{issue.eventCount}</span>} />
+          <Stat label="Visiteurs touchés" value={<span className="font-hand text-[26px] leading-none font-bold text-carbon tabular-nums">{issue.usersAffected}</span>} />
           <Stat label="Première fois" value={<span title={when(issue.firstSeen)}>{when(issue.firstSeen, { dateStyle: "short", timeStyle: "short" })}</span>} />
           <Stat label="Dernière fois" value={<span title={when(issue.lastSeen)}>{ago(issue.lastSeen)}</span>} />
           <Stat label="Apparue en version" value={<span className="font-mono">{issue.firstRelease ?? "—"}</span>} />

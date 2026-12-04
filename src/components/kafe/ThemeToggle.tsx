@@ -7,15 +7,18 @@ const subscribe = (cb: () => void) => {
   listeners.add(cb);
   return () => listeners.delete(cb);
 };
-const isLatte = () => document.documentElement.dataset.theme === "latte";
+const isRoast = () => document.documentElement.dataset.theme === "roast";
 
+/** Order pad (light, default) or Dark Roast. */
 export function ThemeToggle() {
-  const latte = useSyncExternalStore(subscribe, isLatte, () => false);
+  const roast = useSyncExternalStore(subscribe, isRoast, () => false);
   function toggle() {
-    const next = !latte;
-    if (next) document.documentElement.dataset.theme = "latte";
+    const next = !roast;
+    if (next) document.documentElement.dataset.theme = "roast";
     else delete document.documentElement.dataset.theme;
-    localStorage.setItem("kafe:theme", next ? "latte" : "");
+    try {
+      localStorage.setItem("kafe:theme", next ? "roast" : "");
+    } catch {}
     listeners.forEach((l) => l());
   }
   return (
@@ -23,10 +26,10 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       className="shrink-0 rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-cream"
-      aria-label={latte ? "Passer en Dark Roast" : "Passer en Latte"}
-      title={latte ? "Dark Roast" : "Latte"}
+      aria-label={roast ? "Passer au bon de commande (clair)" : "Passer en Dark Roast (sombre)"}
+      title={roast ? "Bon de commande" : "Dark Roast"}
     >
-      {latte ? <Moon size={16} /> : <Sun size={16} />}
+      {roast ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   );
 }

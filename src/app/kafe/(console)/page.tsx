@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Coffee, Flame, Timer, Users } from "lucide-react";
 import { FilterBar } from "@/components/kafe/FilterBar";
 import { Histogram } from "@/components/kafe/Histogram";
-import { IssueTicket } from "@/components/kafe/IssueTicket";
+import { IssueTicket, OrderPadHeader } from "@/components/kafe/IssueTicket";
 import { duration, nowMs, when } from "@/lib/kafe/format";
 import { filtersFromParams, getComponents, getHistogram, getKpis, listIssues } from "@/lib/kafe/queries";
 
@@ -78,16 +78,20 @@ export default async function Comptoir({ searchParams }: PageProps<"/kafe">) {
           <span className="text-xs text-muted">Les plus graves en haut : occurrences, visiteurs et niveau</span>
         </div>
         {issues.length ? (
-          <div className="card ticket rail overflow-hidden">
+          <div className="sheet ticket rail overflow-hidden">
+            <OrderPadHeader />
             {issues.map((i) => (
               <IssueTicket key={i.id} issue={i} fresh={i.rangeLast.getTime() > freshCutoff} />
             ))}
           </div>
         ) : (
-          <div className="card flex flex-col items-center gap-1.5 px-6 py-10 text-center">
-            <Coffee size={18} className="text-caramel" />
-            <p className="h-section">Comptoir propre.</p>
-            <p className="text-sm text-muted">Aucune erreur ne correspond. Élargissez la période ou effacez les filtres.</p>
+          <div className="sheet ticket flex flex-col items-center gap-2 px-6 py-10 text-center">
+            <span className="stamp text-lvl-info">Rien à servir</span>
+            <p className="mt-2 h-section">Aucune commande sur cette période.</p>
+            <p className="max-w-md text-[13px] text-muted">
+              Les erreurs du musée s&apos;inscrivent ici dès qu&apos;un visiteur en rencontre une. Pour essayer : Salle des machines, « Tester la chaîne ».
+            </p>
+            <p className="text-[13px] text-muted">Vous cherchiez une erreur précise ? Élargissez la période ou effacez les filtres.</p>
           </div>
         )}
       </section>

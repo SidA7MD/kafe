@@ -18,6 +18,7 @@ Two repositories:
 - Console: **https://kafe-chi.vercel.app/kafe** (login: password given with the défi submission)
 - Health: https://kafe-chi.vercel.app/api/health
 - Hosting: Vercel (functions in Washington, `iad1`) + Neon Postgres (`us-east-1`), retention cron daily at 4 h
+- The live database holds **only real errors** sent by MUSEUM 2046 (no demo data). To see something arrive: Salle des machines → « Tester la chaîne », or open the museum with `?kafe=test`. Locally, `npm run db:seed` loads the "yesterday's incident" demo described below.
 
 ## What the jury will see
 
