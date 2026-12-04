@@ -11,9 +11,9 @@ const PRESETS = [
 ];
 const LEVELS = [
   ["", "Tous niveaux"],
-  ["fatal", "Brûlé · fatal"],
-  ["error", "Serré · error"],
-  ["warn", "Café · warn"],
+  ["fatal", "Brûlé (fatal)"],
+  ["error", "Serré (error)"],
+  ["warn", "Café (warn)"],
 ] as const;
 const STATUS = [
   ["open", "Ouvertes"],
@@ -46,7 +46,7 @@ export function FilterBar({ components }: { components: string[] }) {
   const hasWindow = params.has("from");
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&>*]:shrink-0">
       <div className="flex items-center gap-1 rounded-full border border-line bg-surface-2/40 p-0.5">
         {PRESETS.map((p) => (
           <button
@@ -88,7 +88,7 @@ export function FilterBar({ components }: { components: string[] }) {
         </span>
       )}
 
-      <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
+      <span className="mx-1 hidden h-4 w-px bg-line sm:block" />
 
       {LEVELS.map(([v, l]) => (
         <button key={v} type="button" className={`chip ${level === v ? "chip-on" : ""}`} onClick={() => set({ level: v || null })}>
@@ -96,7 +96,7 @@ export function FilterBar({ components }: { components: string[] }) {
         </button>
       ))}
 
-      <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
+      <span className="mx-1 hidden h-4 w-px bg-line sm:block" />
 
       <select
         aria-label="Statut"

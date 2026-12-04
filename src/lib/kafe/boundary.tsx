@@ -37,7 +37,7 @@ export class KafeErrorBoundary extends Component<Props, State> {
 export function SpillCard({ component, code, onRetry }: { component: string; code?: string; onRetry?: () => void }) {
   return (
     <div role="alert" className="rounded-2xl border border-lvl-error/40 bg-lvl-error/10 p-5">
-      <p className="font-display text-lg text-cream">Oups, le café a débordé.</p>
+      <p className="h-section">Oups, le café a débordé.</p>
       <p className="mt-1 text-sm text-muted">
         « {component} » a rencontré un problème. L&apos;équipe technique est prévenue.
         {code ? (

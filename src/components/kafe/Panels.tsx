@@ -49,29 +49,29 @@ export function HintsPanel({ hints }: { hints: Hint[] }) {
   }
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center justify-between border-b border-line px-5 py-3">
-        <h2 className="font-display text-lg text-cream">Pistes de cause</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-5 py-2.5">
+        <h2 className="h-section">Pistes de cause</h2>
         <span className="text-xs text-muted">déduites automatiquement des occurrences</span>
       </div>
       <ul className="divide-y divide-line">
         {hints.map((h, i) => (
-          <li key={i} className="flex gap-3 px-5 py-3.5">
+          <li key={i} className="flex gap-3 px-5 py-2.5">
             <span
-              className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md [&_svg]:h-3.5 [&_svg]:w-3.5 ${
                 h.strength === "forte" ? "bg-caramel/15 text-caramel" : "bg-surface-2 text-muted"
               }`}
             >
               {HINT_ICON[h.kind]}
             </span>
             <div className="min-w-0">
-              <p className="text-[15px] text-cream">
+              <p className="text-sm font-medium text-cream">
                 {h.title}
-                {h.strength === "forte" && <span className="ml-2 align-middle font-mono text-[10px] tracking-wider text-caramel uppercase">piste forte</span>}
+                {h.strength === "forte" && <span className="ml-2 align-middle text-[11px] font-normal text-caramel">piste forte</span>}
               </p>
               {h.detail && <p className="mt-0.5 text-sm break-words text-muted">{h.detail}</p>}
               {h.href && (
                 <Link href={h.href} className="mt-1 inline-block text-sm text-caramel underline-offset-4 hover:underline">
-                  Ouvrir l&apos;erreur liée →
+                  Ouvrir l&apos;erreur liée
                 </Link>
               )}
             </div>
@@ -109,9 +109,9 @@ export function BreadcrumbTimeline({ event }: { event: KafeEvent }) {
         const bad = c.level === "error" || c.level === "fatal";
         const warn = c.level === "warn";
         return (
-          <li key={i} className="relative pb-4 pl-6">
+          <li key={i} className="relative pb-3 pl-5">
             <span
-              className={`absolute -left-[13px] flex h-6 w-6 items-center justify-center rounded-full border ${
+              className={`absolute -left-[11px] flex h-[22px] w-[22px] items-center justify-center rounded-full border [&_svg]:h-3 [&_svg]:w-3 ${
                 bad ? "border-lvl-error/60 bg-lvl-error/15 text-lvl-error" : warn ? "border-lvl-warn/60 bg-lvl-warn/15 text-lvl-warn" : "border-line bg-surface text-muted"
               }`}
             >
@@ -120,19 +120,19 @@ export function BreadcrumbTimeline({ event }: { event: KafeEvent }) {
             <div className="flex flex-wrap items-baseline gap-x-3">
               <span className="font-mono text-[11px] text-muted tabular-nums">{clock(c.t)}</span>
               <span className="font-mono text-[11px] text-muted/70">+{((Date.parse(c.t) - t0) / 1000).toFixed(1)} s</span>
-              <span className={`text-sm ${bad ? "text-lvl-error" : "text-cream"}`}>{c.message}</span>
+              <span className={`text-[13px] ${bad ? "text-lvl-error" : "text-cream"}`}>{c.message}</span>
               {typeof c.data?.composant === "string" && <span className="font-mono text-[11px] text-caramel">{c.data.composant}</span>}
             </div>
           </li>
         );
       })}
-      <li className="relative pl-6">
-        <span className="absolute -left-[13px] flex h-6 w-6 items-center justify-center rounded-full border border-lvl-fatal/70 bg-lvl-fatal/20 text-lvl-fatal">
-          <Bomb size={13} />
+      <li className="relative pl-5">
+        <span className="absolute -left-[11px] flex h-[22px] w-[22px] items-center justify-center rounded-full border border-lvl-fatal/70 bg-lvl-fatal/20 text-lvl-fatal">
+          <Bomb size={12} />
         </span>
         <div className="flex flex-wrap items-baseline gap-x-3">
           <span className="font-mono text-[11px] text-muted tabular-nums">{clock(event.createdAt)}</span>
-          <span className="text-sm font-medium text-lvl-fatal">
+          <span className="text-[13px] font-medium text-lvl-fatal">
             {event.errorType ? `${event.errorType} : ` : ""}
             {event.message}
           </span>
@@ -219,7 +219,7 @@ export function RelatedLogs({ related }: { related: RelatedEvent[] }) {
             </span>
             {e.issueId ? (
               <Link href={`/kafe/issues/${e.issueId}`} className="hidden text-xs text-caramel hover:underline md:block">
-                ouvrir →
+                ouvrir
               </Link>
             ) : (
               <span className="hidden md:block" />

@@ -9,15 +9,16 @@ import { filtersFromParams, getComponents, getHistogram, getKpis, listIssues } f
 
 export const metadata: Metadata = { title: "Le Comptoir" };
 
+/** One cell of the indicator strip. */
 function Kpi({ icon, label, value, hint, tone }: { icon: React.ReactNode; label: string; value: string; hint?: string; tone?: string }) {
   return (
-    <div className="card p-4">
-      <div className="flex items-center gap-2 text-muted">
+    <div className="min-w-0 bg-surface px-4 py-3">
+      <div className="flex items-center gap-1.5 text-xs text-muted">
         {icon}
-        <span className="eyebrow">{label}</span>
+        <span className="truncate">{label}</span>
       </div>
-      <div className={`mt-2 font-display text-3xl tabular-nums ${tone ?? "text-cream"}`}>{value}</div>
-      {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
+      <div className={`mt-1 font-display text-[22px] leading-tight tabular-nums ${tone ?? "text-cream"}`}>{value}</div>
+      {hint && <div className="truncate text-[11px] text-muted">{hint}</div>}
     </div>
   );
 }
@@ -30,23 +31,23 @@ export default async function Comptoir({ searchParams }: PageProps<"/kafe">) {
   const freshCutoff = nowMs() - 2 * 60_000;
 
   return (
-    <div className="space-y-6">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow">Le Comptoir · {when(new Date(), { weekday: "long", day: "numeric", month: "long" })}</p>
-          <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight text-cream sm:text-5xl">Que s&apos;est-il passé ?</h1>
-          <p className="mt-2 max-w-xl text-sm text-muted">
-            Les erreurs sont regroupées en <span className="text-cream">commandes</span> : une commande = un problème, quel que soit le nombre de visiteurs touchés.
+    <div className="space-y-5">
+      <section className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h1 className="h-page">Que s&apos;est-il passé ?</h1>
+        <p className="text-[13px] text-muted first-letter:uppercase">{when(new Date(), { weekday: "long", day: "numeric", month: "long" })}</p>
+        <div className="basis-full">
+          <p className="max-w-2xl text-[13px] text-muted">
+            Une commande regroupe toutes les occurrences d&apos;un même problème, quel que soit le nombre de visiteurs touchés.
           </p>
         </div>
       </section>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi icon={<Flame size={15} />} label="Erreurs 24 h" value={String(kpis.errors24h)} tone={kpis.errors24h ? "text-lvl-error" : "text-cream"} hint="error + fatal" />
-        <Kpi icon={<Coffee size={15} />} label="Commandes à traiter" value={String(kpis.openIssues)} hint="nouvelles ou en cours" />
-        <Kpi icon={<Users size={15} />} label="Visiteurs touchés 24 h" value={String(kpis.users24h)} hint="identifiants hachés" />
+      <section className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
+        <Kpi icon={<Flame size={13} />} label="Erreurs sur 24 h" value={String(kpis.errors24h)} tone={kpis.errors24h ? "text-lvl-error" : "text-cream"} hint="niveaux error et fatal" />
+        <Kpi icon={<Coffee size={13} />} label="Commandes à traiter" value={String(kpis.openIssues)} hint="nouvelles ou en cours" />
+        <Kpi icon={<Users size={13} />} label="Visiteurs touchés sur 24 h" value={String(kpis.users24h)} hint="identifiants hachés" />
         <Kpi
-          icon={<Timer size={15} />}
+          icon={<Timer size={13} />}
           label="Temps moyen de diagnostic"
           value={duration(kpis.mttdS)}
           hint={kpis.served ? `${kpis.servedHot}/${kpis.served} servis chauds (≥ 60 °C)` : "aucun diagnostic encore"}
@@ -54,15 +55,15 @@ export default async function Comptoir({ searchParams }: PageProps<"/kafe">) {
         />
       </section>
 
-      <section className="card p-5">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-xl text-cream">Le fil de la journée</h2>
+      <section className="card px-4 pt-3 pb-2">
+        <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="h-section">Le fil de la journée</h2>
           <span className="text-xs text-muted">
-            {label} · {when(f.from, { dateStyle: "short", timeStyle: "short" })} → {when(f.to, { dateStyle: "short", timeStyle: "short" })}
+            {label}, du {when(f.from, { dateStyle: "short", timeStyle: "short" })} au {when(f.to, { dateStyle: "short", timeStyle: "short" })}
           </span>
         </div>
         <Suspense>
-          <Histogram buckets={histo.buckets} unit={histo.unit} />
+          <Histogram buckets={histo.buckets} unit={histo.unit} height={84} />
         </Suspense>
       </section>
 
@@ -70,22 +71,22 @@ export default async function Comptoir({ searchParams }: PageProps<"/kafe">) {
         <Suspense>
           <FilterBar components={components} />
         </Suspense>
-        <div className="flex items-baseline justify-between">
-          <h2 className="font-display text-xl text-cream">
-            Commandes <span className="text-muted">({issues.length})</span>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="h-section">
+            Commandes <span className="text-muted tabular-nums">{issues.length}</span>
           </h2>
-          <span className="text-xs text-muted">Triées par impact : occurrences × clients × gravité</span>
+          <span className="text-xs text-muted">Les plus graves en haut : occurrences, visiteurs et niveau</span>
         </div>
         {issues.length ? (
-          <div className="grid gap-2.5">
+          <div className="card ticket rail overflow-hidden">
             {issues.map((i) => (
               <IssueTicket key={i.id} issue={i} fresh={i.rangeLast.getTime() > freshCutoff} />
             ))}
           </div>
         ) : (
-          <div className="card flex flex-col items-center gap-2 p-12 text-center">
-            <Coffee className="text-caramel" />
-            <p className="font-display text-xl text-cream">Comptoir propre.</p>
+          <div className="card flex flex-col items-center gap-1.5 px-6 py-10 text-center">
+            <Coffee size={18} className="text-caramel" />
+            <p className="h-section">Comptoir propre.</p>
             <p className="text-sm text-muted">Aucune erreur ne correspond. Élargissez la période ou effacez les filtres.</p>
           </div>
         )}

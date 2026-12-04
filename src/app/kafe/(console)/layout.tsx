@@ -21,12 +21,12 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/kafe">) 
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-2 px-4 sm:gap-3 sm:px-6">
           <Link href="/kafe" aria-label="Kafé, retour au comptoir">
             <Logo />
           </Link>
           <NavLinks />
-          <div className="flex flex-1 justify-center">
+          <div className="flex min-w-0 flex-1 justify-center">
             <SearchTrigger />
           </div>
           <LiveRefresh />
@@ -34,15 +34,15 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/kafe">) 
           <ThemeToggle />
           {process.env.KAFE_ADMIN_PASSWORD ? (
             <form action={logout}>
-              <button className="rounded-xl border border-line p-2 text-muted hover:text-cream" aria-label="Se déconnecter" title="Se déconnecter">
-                <LogOut size={16} />
+              <button className="hidden rounded-lg p-2 text-muted hover:bg-surface-2 hover:text-cream sm:block" aria-label="Se déconnecter" title="Se déconnecter">
+                <LogOut size={15} />
               </button>
             </form>
           ) : null}
         </div>
       </header>
       <CommandPalette components={components} issues={recent.map((i) => ({ id: i.id, title: i.title, component: i.component }))} />
-      <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">{children}</main>
     </div>
   );
 }

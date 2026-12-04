@@ -44,13 +44,13 @@ export function ReportPanel({ id, title }: { id: string; title: string }) {
   }
 
   return (
-    <div className="card p-5">
+    <div className="card p-4">
       <div className="flex items-center gap-2">
         <ReceiptText size={17} className="text-caramel" />
-        <h3 className="font-display text-lg text-cream">Bon de commande</h3>
+        <h3 className="h-section">Bon de commande</h3>
       </div>
-      <p className="mt-1 text-sm text-muted">Tout ce qu&apos;il faut pour transmettre aux développeurs : quoi, où, quand, impact, pistes, pile d&apos;appels.</p>
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <p className="mt-1 text-[13px] text-muted">Le rapport à transmettre aux développeurs : quoi, où, quand, impact, pistes et pile d&apos;appels.</p>
+      <div className="mt-3 grid grid-cols-2 gap-1.5">
         <button className="btn btn-primary col-span-2" onClick={copy} disabled={loading}>
           <Copy size={15} /> Copier le rapport
         </button>

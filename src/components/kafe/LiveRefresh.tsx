@@ -17,7 +17,7 @@ export function LiveRefresh({ everyMs = 8000 }: { everyMs?: number }) {
     <button
       type="button"
       onClick={() => setOn((v) => !v)}
-      className="hidden items-center gap-2 rounded-xl border border-line px-2.5 py-2 text-xs text-muted transition-colors hover:text-cream md:flex"
+      className="hidden items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-muted transition-colors hover:bg-surface-2 hover:text-cream md:flex"
       title={on ? "Mise à jour automatique toutes les 8 s" : "Mise à jour en pause"}
     >
       <span className="relative flex h-2 w-2">

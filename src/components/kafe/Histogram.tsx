@@ -49,13 +49,12 @@ export function Histogram({
 
   return (
     <div className="relative">
-      <div className="mb-2 flex items-baseline justify-between gap-3 text-xs">
+      <div className="mb-1.5 flex items-baseline justify-between gap-3 text-xs">
         <span className="text-muted">
           {total ? (
             <>
-              {hover === null ? "Pic" : "Créneau"} :{" "}
-              <span className="text-cream">{fmt(buckets[shown].t, unit)}</span> ·{" "}
-              <span className="text-lvl-error">{buckets[shown].errors} erreurs</span> ·{" "}
+              {hover === null ? "Pic" : "Créneau"} <span className="text-cream">{fmt(buckets[shown].t, unit)}</span> :{" "}
+              <span className="text-lvl-error">{buckets[shown].errors} erreurs</span>,{" "}
               <span className="text-lvl-warn">{buckets[shown].warns} alertes</span>
             </>
           ) : (
@@ -89,7 +88,7 @@ export function Histogram({
         })}
         <line x1="0" x2={W} y1={H} y2={H} stroke="var(--c-border)" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div className="relative mt-1 h-4 font-mono text-[10px] text-muted">
+      <div className="relative mt-1 h-4 text-[10.5px] text-muted tabular-nums">
         {buckets.map((b, i) =>
           i % tick === 0 ? (
             <span key={b.t} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${((i + 0.5) / buckets.length) * 100}%` }}>

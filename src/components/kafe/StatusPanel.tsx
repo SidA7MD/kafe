@@ -47,9 +47,9 @@ export function StatusPanel({
   }
 
   return (
-    <div className="card p-5">
+    <div className="card p-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-display text-lg text-cream">Service</h3>
+        <h3 className="h-section">Service</h3>
         <StatusPill status={status} />
       </div>
       {ttd != null && (
@@ -62,7 +62,7 @@ export function StatusPanel({
           )}
         </p>
       )}
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-1.5">
         <button className="btn btn-ghost" disabled={pending || status === "investigating"} onClick={() => move("investigating")}>
           <Hand size={15} /> Je prends
         </button>
@@ -77,7 +77,7 @@ export function StatusPanel({
         </button>
       </div>
       <form
-        className="mt-4 space-y-2"
+        className="mt-3 space-y-1.5"
         onSubmit={(e) => {
           e.preventDefault();
           start(async () => {

@@ -15,7 +15,7 @@ export function RoastBadge({ level, showRoast = true }: { level: Level; showRoas
   const m = LEVEL_META[level];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium ${m.bg} ${m.color} ${level === "fatal" ? "glow-fatal" : ""}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-px text-[11px] font-medium ${m.bg} ${m.color} ${level === "fatal" ? "glow-fatal" : ""}`}
       title={`Niveau ${m.label} (torréfaction ${m.roast})`}
     >
       <span className="flex gap-px">
@@ -23,8 +23,8 @@ export function RoastBadge({ level, showRoast = true }: { level: Level; showRoas
           <Bean key={i} filled={i <= m.beans} />
         ))}
       </span>
-      <span className="font-mono uppercase">{m.label}</span>
-      {showRoast && <span className="text-cream/70">· {m.roast}</span>}
+      <span className="font-mono">{m.label}</span>
+      {showRoast && <span className="text-cream/70">{m.roast.toLowerCase()}</span>}
     </span>
   );
 }
@@ -32,7 +32,7 @@ export function RoastBadge({ level, showRoast = true }: { level: Level; showRoas
 export function StatusPill({ status }: { status: Status }) {
   const m = STATUS_META[status];
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">
+    <span className="inline-flex items-center gap-1 text-[11px] text-muted">
       <span className={`h-1.5 w-1.5 rounded-full ${m.dot}`} />
       {m.label}
     </span>
@@ -41,11 +41,11 @@ export function StatusPill({ status }: { status: Status }) {
 
 export function Sparkline({ values, level }: { values: number[]; level: Level }) {
   const max = Math.max(1, ...values);
-  const w = 96;
-  const h = 26;
+  const w = 80;
+  const h = 20;
   const step = w / values.length;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={`h-6 w-24 ${LEVEL_META[level].color}`} aria-hidden>
+    <svg viewBox={`0 0 ${w} ${h}`} className={`hidden h-5 w-20 sm:block ${LEVEL_META[level].color}`} aria-hidden>
       {values.map((v, i) => {
         const bh = v ? Math.max(2, (v / max) * (h - 2)) : 1;
         return (

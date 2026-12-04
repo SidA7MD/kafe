@@ -33,10 +33,10 @@ export function CupMeter({ compact = false }: { compact?: boolean }) {
 
   return (
     <div
-      className="flex items-center gap-3 rounded-2xl border border-line bg-surface-2/50 py-1.5 pr-2 pl-1.5"
+      className="flex shrink-0 items-center gap-2 rounded-lg border border-line bg-surface-2/50 py-1 pr-1 pl-1"
       title={`${v.label} Le café refroidit depuis ${mm}.`}
     >
-      <svg viewBox="0 0 64 64" className="h-11 w-11 shrink-0" aria-hidden>
+      <svg viewBox="0 0 64 64" className="h-8 w-8 shrink-0" aria-hidden>
         <g className="steam" style={{ ["--steam" as string]: steam.toFixed(2) }} stroke={ring} strokeWidth="2.2" fill="none" strokeLinecap="round">
           <path d="M22 18c-3-4 3-6 0-11" />
           <path d="M30 18c-3-4 3-6 0-11" />
@@ -50,21 +50,21 @@ export function CupMeter({ compact = false }: { compact?: boolean }) {
       </svg>
       <div className="leading-none">
         <div className="flex items-baseline gap-1">
-          <span className="font-display text-2xl tabular-nums" style={{ color: ring }}>
+          <span className="font-display text-lg leading-none tabular-nums" style={{ color: ring }}>
             {temp}
           </span>
-          <span className="text-xs text-muted">°C</span>
+          <span className="text-[11px] text-muted">°C</span>
         </div>
-        {!compact && <div className="mt-1 font-mono text-[10.5px] text-muted tabular-nums">{mm} au comptoir</div>}
+        {!compact && <div className="mt-0.5 hidden text-[11px] text-muted tabular-nums sm:block">depuis {mm}</div>}
       </div>
       <button
         type="button"
         onClick={() => newCup()}
-        className="rounded-lg p-1.5 text-muted transition-colors hover:bg-surface hover:text-cream"
+        className="hidden rounded-md p-1.5 text-muted transition-colors hover:bg-surface hover:text-cream sm:block"
         aria-label="Nouveau café (relancer le chrono)"
         title="Nouveau café"
       >
-        <RotateCcw size={14} />
+        <RotateCcw size={13} />
       </button>
     </div>
   );

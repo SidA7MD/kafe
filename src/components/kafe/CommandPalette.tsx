@@ -172,10 +172,14 @@ export function SearchTrigger() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event("kafe:search"))}
-      className="flex w-full max-w-md items-center gap-3 rounded-xl border border-line bg-bg/50 px-3 py-2 text-sm text-muted transition-colors hover:border-caramel/60"
+      className="flex w-full max-w-sm min-w-0 items-center gap-2 rounded-lg border border-line bg-bg/50 px-2.5 py-1.5 text-[13px] text-muted transition-colors hover:border-caramel/60"
+      aria-label="Chercher une erreur (Ctrl K)"
     >
-      <Search size={15} />
-      <span className="truncate">Que s&apos;est-il passé ? « hier après-midi »…</span>
+      <Search size={14} className="shrink-0" />
+      <span className="truncate">
+        <span className="sm:hidden">Chercher…</span>
+        <span className="hidden sm:inline">Que s&apos;est-il passé ? « hier après-midi »…</span>
+      </span>
       <span className="kbd ml-auto hidden sm:inline">Ctrl K</span>
     </button>
   );

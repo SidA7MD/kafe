@@ -32,22 +32,20 @@ export function SelfTest({ museumUrl }: { museumUrl?: string }) {
   }
 
   return (
-    <div className="card p-5" data-kafe-component="Tester la chaîne">
-      <div className="mb-3 flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-caramel/15 text-caramel">
-          <FlaskConical size={16} />
-        </span>
-        <h2 className="font-display text-lg text-cream">Tester la chaîne</h2>
+    <div className="card p-4" data-kafe-component="Tester la chaîne">
+      <div className="mb-1 flex items-center gap-2">
+        <FlaskConical size={14} className="text-caramel" />
+        <h2 className="h-section">Tester la chaîne</h2>
       </div>
-      <p className="text-sm text-muted">Provoque une vraie erreur à chaque niveau. Elle apparaît au Comptoir en quelques secondes.</p>
-      <ul className="mt-3 space-y-2">
+      <p className="text-[13px] text-muted">Provoque une vraie erreur à chaque niveau. Elle apparaît au Comptoir en quelques secondes.</p>
+      <ul className="mt-2.5 space-y-1.5">
         {TESTS.map((t) => (
           <li key={t.kind}>
             <button
               type="button"
               disabled={!!busy}
               onClick={() => run(t.kind, t.label)}
-              className="flex w-full items-center gap-3 rounded-xl border border-line px-3 py-2 text-left text-sm transition-colors hover:border-caramel/60 disabled:opacity-50"
+              className="flex w-full items-center gap-2.5 rounded-lg border border-line px-2.5 py-1.5 text-left text-[13px] transition-colors hover:border-caramel/60 disabled:opacity-50"
             >
               <span className="text-caramel">{t.icon}</span>
               <span className="min-w-0">
@@ -61,7 +59,7 @@ export function SelfTest({ museumUrl }: { museumUrl?: string }) {
           <Link
             href="/demo/crash"
             target="_blank"
-            className="flex items-center gap-3 rounded-xl border border-line px-3 py-2 text-sm transition-colors hover:border-caramel/60"
+            className="flex items-center gap-2.5 rounded-lg border border-line px-2.5 py-1.5 text-[13px] transition-colors hover:border-caramel/60"
           >
             <span className="text-caramel">
               <Server size={14} />
@@ -78,7 +76,7 @@ export function SelfTest({ museumUrl }: { museumUrl?: string }) {
               href={`${museumUrl.replace(/\/$/, "")}/?kafe=test`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-line px-3 py-2 text-sm transition-colors hover:border-caramel/60"
+              className="flex items-center gap-2.5 rounded-lg border border-line px-2.5 py-1.5 text-[13px] transition-colors hover:border-caramel/60"
             >
               <span className="text-caramel">
                 <Globe size={14} />

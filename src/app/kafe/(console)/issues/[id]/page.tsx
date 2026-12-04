@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: PageProps<"/kafe/issues/[id]"
 
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div>
-      <p className="eyebrow">{label}</p>
-      <p className="mt-1 text-sm text-cream">{value}</p>
+    <div className="min-w-0">
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="mt-0.5 truncate text-[13px] text-cream">{value}</dd>
     </div>
   );
 }
@@ -38,43 +38,43 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/ka
   const message = issue.errorType ? issue.title.slice(issue.errorType.length + 2) : issue.title;
 
   return (
-    <div className="space-y-6">
-      <Link href="/kafe" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-cream">
-        <ArrowLeft size={15} /> Retour au comptoir
+    <div className="space-y-5">
+      <Link href="/kafe" className="inline-flex items-center gap-1 text-[13px] text-muted hover:text-cream">
+        <ArrowLeft size={14} /> Retour au comptoir
       </Link>
 
-      <header className="card ticket p-6">
-        <div className="flex flex-wrap items-center gap-2">
+      <header className="card ticket px-5 pt-4 pb-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
           <RoastBadge level={issue.level} />
-          <StatusPill status={issue.status} />
-          <span className="inline-flex items-center gap-1 rounded-full border border-caramel/40 px-2 py-0.5 font-mono text-[11px] text-caramel">
+          <span className="inline-flex items-center gap-1 text-caramel">
             <SourceIcon source={issue.source} />
             {issue.component}
           </span>
-          {issue.regressedAt && <span className="rounded-full bg-lvl-fatal/15 px-2 py-0.5 text-[11px] text-lvl-fatal">régression</span>}
+          <StatusPill status={issue.status} />
+          {issue.regressedAt && <span className="text-[11px] text-lvl-fatal">régression</span>}
         </div>
-        <h1 className="mt-3 font-display text-2xl leading-snug text-cream sm:text-3xl">
-          {issue.errorType && <span className="mr-2 font-mono text-xl text-lvl-error sm:text-2xl">{issue.errorType}</span>}
+        <h1 className="mt-2 max-w-[75ch] text-[17px] leading-snug font-medium break-words text-cream sm:text-[19px]">
+          {issue.errorType && <span className="mr-2 font-mono text-[15px] text-lvl-error sm:text-base">{issue.errorType}</span>}
           {message}
         </h1>
-        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          <Stat label="Occurrences" value={<span className="font-display text-2xl">{issue.eventCount}</span>} />
-          <Stat label="Visiteurs touchés" value={<span className="font-display text-2xl">{issue.usersAffected}</span>} />
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-3 sm:grid-cols-3 lg:grid-cols-6">
+          <Stat label="Occurrences" value={<span className="font-display text-lg leading-none tabular-nums">{issue.eventCount}</span>} />
+          <Stat label="Visiteurs touchés" value={<span className="font-display text-lg leading-none tabular-nums">{issue.usersAffected}</span>} />
           <Stat label="Première fois" value={<span title={when(issue.firstSeen)}>{when(issue.firstSeen, { dateStyle: "short", timeStyle: "short" })}</span>} />
           <Stat label="Dernière fois" value={<span title={when(issue.lastSeen)}>{ago(issue.lastSeen)}</span>} />
           <Stat label="Apparue en version" value={<span className="font-mono">{issue.firstRelease ?? "—"}</span>} />
           <Stat label="Niveau" value={SOURCE_META[issue.source].label} />
-        </div>
+        </dl>
       </header>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
-        <div className="min-w-0 space-y-6">
+      <div className="grid gap-5 xl:grid-cols-[1fr_320px]">
+        <div className="min-w-0 space-y-5">
           <HintsPanel hints={d.hints} />
 
-          <section className="card p-5">
+          <section className="card px-5 pt-4 pb-5">
             <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-display text-lg text-cream">Occurrence du {when(event.createdAt)}</h2>
-              <span className="text-xs text-muted">choisissez une autre occurrence dans l&apos;onglet « Occurrences »</span>
+              <h2 className="h-section">Occurrence du {when(event.createdAt)}</h2>
+              <span className="text-xs text-muted">Changer d&apos;occurrence : onglet « Occurrences »</span>
             </div>
             <Tabs
               tabs={[
@@ -87,15 +87,15 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/ka
             />
           </section>
 
-          <section className="card p-5">
-            <h2 className="mb-3 font-display text-lg text-cream">Quand ça arrive</h2>
+          <section className="card px-5 pt-4 pb-3">
+            <h2 className="h-section mb-2">Quand ça arrive</h2>
             <Suspense>
-              <Histogram buckets={d.hourly} unit="hour" height={90} interactive={false} />
+              <Histogram buckets={d.hourly} unit="hour" height={72} interactive={false} />
             </Suspense>
           </section>
         </div>
 
-        <aside className="space-y-6">
+        <aside className="space-y-5">
           <StatusPanel
             id={issue.id}
             status={issue.status}
@@ -105,8 +105,8 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/ka
             temp={issue.diagnosedTempC}
           />
           <ReportPanel id={issue.id} title={issue.title} />
-          <div className="card space-y-5 p-5">
-            <h3 className="font-display text-lg text-cream">Qui est touché</h3>
+          <div className="card space-y-4 p-4">
+            <h3 className="h-section">Qui est touché</h3>
             <Breakdown title="Navigateurs" rows={d.browsers} total={issue.eventCount} />
             <Breakdown title="Appareils" rows={d.devices} total={issue.eventCount} />
             <Breakdown title="Systèmes" rows={d.os} total={issue.eventCount} />

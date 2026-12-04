@@ -22,7 +22,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="rounded-xl border border-line p-2 text-muted transition-colors hover:border-caramel/60 hover:text-cream"
+      className="shrink-0 rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-cream"
       aria-label={latte ? "Passer en Dark Roast" : "Passer en Latte"}
       title={latte ? "Dark Roast" : "Latte"}
     >
