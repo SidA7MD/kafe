@@ -13,6 +13,14 @@ Two repositories:
 | **This repo (Kafé)**, the défi's side project | Intake API, Postgres storage, admin console `/kafe`, the browser SDK `sdk/kafe-browser.ts` |
 | **MUSEUM 2046** (general subject, Vite + React + Three.js) | Loads the SDK and reports its errors to Kafé. See [Plug Kafé into MUSEUM 2046](#plug-kafé-into-museum-2046) |
 
+## Pour le jury (résumé en français)
+
+- **Démo** : https://kafe-chi.vercel.app/kafe (mot de passe fourni dans le tableau de rendu). L'application surveillée : https://ni-2026-dp.vercel.app
+- **Voir une erreur arriver** : ouvrir https://ni-2026-dp.vercel.app/?kafe=test, puis la console Kafé (en quelques secondes : date, heure, composant, message, actions du visiteur). Ou, dans Kafé : Salle des machines → « Tester la chaîne » (erreur SQL, base de données, API, requête lente).
+- **Retrouver une erreur** : Ctrl+K et la phrase de l'admin, par exemple « ça a planté hier après-midi », ou le code `K-XXXXX` montré au visiteur.
+- **Installer** : section *Quick start* ci-dessous (Node 20, Docker pour Postgres, `npm run db:push`, `npm run dev`). **Configurer** : `.env.example` (mot de passe, clé publique, origines autorisées). **Déployer** : section *Deploy*.
+- **Ce qui a été ajouté au musée** (fichiers, lignes, rôle) : [docs/INTEGRATION-MUSEE.md](docs/INTEGRATION-MUSEE.md). Côté Kafé : tableau *Where each error is recorded* ci-dessous.
+
 ## Live demo
 
 - Console: **https://kafe-chi.vercel.app/kafe** (login: password given with the défi submission)
@@ -93,7 +101,7 @@ The exact files and lines in the museum repo are listed in its `docs/KAFE.md` (b
 | Web server / API | `sdk/kafe-browser.ts:303`, `:323` | `fetch` hook: request ID, breadcrumb, an event for every response ≥ 400, and for a file (model, texture) answered with an HTML page (missing file behind an SPA fallback) |
 | Web server: slowness | `sdk/kafe-browser.ts:368` | `PerformanceObserver`: resources slower than 5 s |
 | Transmission | `sdk/kafe-browser.ts:241` | Batches every 2 s, `text/plain` POST (no CORS preflight), `sendBeacon` when the tab closes |
-| Intake | `src/app/api/kafe/ingest/route.ts:49` | Rate limit, size limit, Zod validation, public key, CORS (`:27`); its own failures are captured (`:79`) |
+| Intake | `src/app/api/kafe/ingest/route.ts:49` | Rate limit, size limit, Zod validation, public key, CORS (`:27`), other sites refused with 403 (`:58`); its own failures are captured (`:87`) |
 | Storage | `src/lib/kafe/ingest.ts:58` | Scrubbing, fingerprint → grouping (`:75`), regressions, alerts (`:145`) |
 | Server: API routes | `src/lib/kafe/server.ts:84` | `withKafe()`: request ID, timing, slow-request warnings, exception capture |
 | Server: pages | `src/instrumentation.ts:6` | `onRequestError`: Server Components and server actions |
