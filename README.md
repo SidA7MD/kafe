@@ -13,6 +13,12 @@ Two repositories:
 | **This repo (Kafé)**, the défi's side project | Intake API, Postgres storage, admin console `/kafe`, the browser SDK `sdk/kafe-browser.ts` |
 | **MUSEUM 2046** (general subject, Vite + React + Three.js) | Loads the SDK and reports its errors to Kafé. See [Plug Kafé into MUSEUM 2046](#plug-kafé-into-museum-2046) |
 
+## Live demo
+
+- Console: **https://kafe-chi.vercel.app/kafe** (login: password given with the défi submission)
+- Health: https://kafe-chi.vercel.app/api/health
+- Hosting: Vercel (functions in Washington, `iad1`) + Neon Postgres (`us-east-1`), retention cron daily at 4 h
+
 ## What the jury will see
 
 | Défi requirement | In Kafé |
