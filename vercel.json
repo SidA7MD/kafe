@@ -1,0 +1,3 @@
+{
+  "crons": [{ "path": "/api/kafe/cron/retention", "schedule": "0 4 * * *" }]
+}
