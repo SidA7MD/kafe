@@ -50,6 +50,14 @@ export async function POST(req: NextRequest) {
   const headers = corsHeaders(req);
   const reply = (body: unknown, status: number) => NextResponse.json(body, { status, headers });
 
+  // CORS alone does not stop a "simple" text/plain POST from being processed: refuse other sites here.
+  // Requests without an Origin header (scripts, server-to-server) still need the key below.
+  const origin = req.headers.get("origin");
+  const sameSite = origin === req.nextUrl.origin;
+  if (origin && !sameSite && process.env.KAFE_ALLOWED_ORIGINS && !headers["access-control-allow-origin"]) {
+    return reply({ error: "Origine non autorisée" }, 403);
+  }
+
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (rateLimited(ip)) return reply({ error: "Trop de requêtes" }, 429);
 
